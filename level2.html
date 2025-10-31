@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 2 - Hidden Truth</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <form id="riddleForm">
+        <input type="text" id="answer" placeholder="Your next guess..." autocomplete="off">
+        <button class="btn" type="submit">Submit</button>
+      </form>
+    </div>
+
+    <p class="hint">Level 2. Something hidden? its all connected from your first answer..</p>
+    <p id="message" class="small"></p>
+  </div>
+
+  <script>
+    document.getElementById("riddleForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const input = document.getElementById("answer").value.trim().toLowerCase().replace(/\s+/g, "");
+      const correct = "begging";
+      const msg = document.getElementById("message");
+
+      if (input === correct) {
+        msg.textContent = "✅ Well done. You walk into the shadow...";
+        msg.style.color = "#00ff00";
+        setTimeout(() => {
+          window.location.href = "level3.html";
+        }, 1500);
+      } else {
+        msg.textContent = "❌ Not quite. Maybe view source or the stylesheet?";
+        msg.style.color = "#ff5555";
+      }
+    });
+  </script>
+
+  <!-- Hidden Clues:
+    1. Not everything visible has light.
+    2. In CSS, sometimes color is #000... (black = ?)
+    3. The answer is 'shadow'
+  -->
+</body>
+</html>

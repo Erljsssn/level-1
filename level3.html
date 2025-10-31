@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Level 3 - Final Stage</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background: #000;
+      color: #0f0;
+      font-family: 'Share Tech Mono', monospace;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .terminal {
+      background: #000;
+      border: 2px solid #0f0;
+      border-radius: 10px;
+      padding: 20px;
+      width: 80%;
+      max-width: 600px;
+      box-shadow: 0 0 15px #00ff00;
+      overflow: hidden;
+    }
+
+    .glow {
+      color: #0f0;
+      animation: blink 1s infinite alternate;
+    }
+
+    @keyframes blink {
+      from { opacity: 1; }
+      to { opacity: 0.2; }
+    }
+
+    input[type="text"] {
+      background: #111;
+      border: 1px solid #0f0;
+      color: #0f0;
+      padding: 8px;
+      width: 65%;
+      font-size: 1em;
+      text-align: center;
+      border-radius: 4px;
+      outline: none;
+    }
+
+    .btn {
+      background: #0f0;
+      border: none;
+      color: #000;
+      padding: 8px 15px;
+      margin-left: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #00ff88;
+    }
+
+    #message {
+      margin-top: 10px;
+      color: #ff3333;
+    }
+
+    #hidden {
+      display: none;
+      margin-top: 20px;
+      color: #00ff00;
+      white-space: pre-line;
+    }
+  </style>
+</head>
+<body>
+  <div class="terminal">
+    <pre id="typeArea"></pre>
+    <form id="riddleForm" style="display:none;">
+      <input type="text" id="answer" placeholder="Type code here..." autocomplete="off">
+      <button class="btn" type="submit">Execute</button>
+    </form>
+    <p id="message"></p>
+    <div id="hidden">
+      ACCESS GRANTED<br>
+      <br>
+      🕹️ Final message:<br>
+      “The one who walks in <b>silence</b> hears everything.”<br><br>
+      "Congratulations, DM   the owner to claim the PRIZE!"<br>
+      <a href="index.html" style="color:#0f0;">Restart Game</a>
+    </div>
+  </div>
+
+  <script>
+    // Typewriter effect setup
+    const text = [
+      "> Booting terminal...",
+      "> Accessing final gate...",
+      "> Enter the secret override code to unlock:",
+      ""
+    ];
+
+    const typeArea = document.getElementById("typeArea");
+    const form = document.getElementById("riddleForm");
+    let line = 0, char = 0;
+
+    function typeLine() {
+      if (line < text.length) {
+        if (char < text[line].length) {
+          typeArea.textContent += text[line][char];
+          char++;
+          setTimeout(typeLine, 40);
+        } else {
+          typeArea.textContent += "\n";
+          line++;
+          char = 0;
+          setTimeout(typeLine, 200);
+        }
+      } else {
+        form.style.display = "block"; // Show input after typing finishes
+      }
+    }
+
+    typeLine();
+
+    // Answer checking logic
+    document.getElementById("riddleForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      const input = document.getElementById("answer").value.trim().toLowerCase().replace(/\s+/g, "");
+      const correct = "silence";
+      const msg = document.getElementById("message");
+      const hidden = document.getElementById("hidden");
+
+      if (input === correct) {
+        msg.textContent = ">> Code accepted. Unlocking...";
+        msg.style.color = "#00ff00";
+        setTimeout(() => {
+          hidden.style.display = "block";
+        }, 1200);
+      } else {
+        msg.textContent = ">> ACCESS DENIED. The system hums softly... listen carefully.";
+        msg.style.color = "#ff3333";
+      }
+    });
+  </script>
+
+  <!-- 
+    Hints for Level 3:
+    1) The clue is in the silence.
+    2) Check the last message of level 2 ("walk into the shadow")
+    3) After shadow, what remains?
+    4) The answer is "silence"
+  -->
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level 1.1 - HTML Version</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <div class="panel">
+      <form id="riddleForm">
+        <input type="text" id="answer" placeholder="Enter answer here..." autocomplete="off" />
+        <button class="btn" type="submit">Submit</button>
+      </form>
+    </div>
+
+    <p class="hint">
+      mayBE the Answer is not heRe.. somewhere else? other? find it before itS too late. Goodluck! :)
+    </p>
+
+    <p id="message" class="small"></p>
+  </div>
+
+  <script>
+    // JS logic to simulate checking the answer
+    document.getElementById("riddleForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const input = document.getElementById("answer").value.trim().toLowerCase().replace(/\s+/g, "");
+      const correct = "beggars";
+      const message = document.getElementById("message");
+
+      if (input === correct) {
+        message.textContent = "✅ Correct! Proceeding to the next level...";
+        message.style.color = "#00ff00";
+        setTimeout(() => {
+          window.location.href = "level2.html"; // you can create this file next
+        }, 1500);
+      } else {
+        message.textContent = "❌ Wrong answer. Look elsewhere — inspect the source and URL clues.";
+        message.style.color = "#ff5555";
+      }
+    });
+  </script>
+</body>
+</html>
